@@ -11,7 +11,7 @@
   {%- endif -%}
 {%- endfor -%}
 {%- assign activity_max = activity_max | times: 1.0 -%}
-<div class="post-activity" role="group" aria-label="Daily post activity over the last 365 days" markdown="0">
+<div class="post-activity" role="group" aria-label="Daily post activity for the 365 days ending on the last site build ({{ activity_end_date }})" markdown="0">
   <div class="post-activity-grid">
     <span class="post-activity-weekday" style="grid-row: 3">Mon</span>
     <span class="post-activity-weekday" style="grid-row: 5">Wed</span>
@@ -30,7 +30,7 @@
       {%- if day_of_month == '01' -%}
         <span class="post-activity-month" style="grid-column: {{ column }}; grid-row: 1" aria-hidden="true">{{ timestamp | date: '%b' }}</span>
       {%- endif -%}
-      <span class="post-activity-day{% if column > 34 %} post-activity-day-end{% endif %}" style="grid-column: {{ column }}; grid-row: {{ row }}; --activity-intensity: {{ intensity }}" data-date="{{ day }}" data-count="{{ count }}" aria-label="{% if count == 0 %}No posts{% elsif count == 1 %}1 post{% else %}{{ count }} posts{% endif %} on {{ timestamp | date: '%B %-d' }}"></span>
+      <span class="post-activity-day{% if column > 34 %} post-activity-day-end{% endif %}" style="grid-column: {{ column }}; grid-row: {{ row }}; --activity-intensity: {{ intensity }}" data-date="{{ day }}" data-count="{{ count }}" aria-label="{% if count == 0 %}No posts{% elsif count == 1 %}1 post{% else %}{{ count }} posts{% endif %} on {{ timestamp | date: '%B %-d, %Y' }}"></span>
     {%- endfor -%}
   </div>
 </div>
