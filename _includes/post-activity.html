@@ -1,36 +1,8 @@
-{%- assign activity_end_date = site.time | date: '%Y-%m-%d' -%}
-{%- assign activity_end = activity_end_date | date: '%s' | plus: 0 -%}
-{%- assign activity_start = activity_end | minus: 31449600 -%}
-{%- assign activity_weekday = activity_start | date: '%w' | plus: 0 -%}
-{%- assign activity_days = site.posts | group_by_exp: 'post', "post.date | date: '%Y-%m-%d'" -%}
-{%- assign activity_max = 1.0 -%}
-{%- for activity_day in activity_days -%}
-  {%- assign day_timestamp = activity_day.name | date: '%s' | plus: 0 -%}
-  {%- if day_timestamp >= activity_start and day_timestamp <= activity_end -%}
-    {%- assign activity_max = activity_day.items.size | at_least: activity_max -%}
-  {%- endif -%}
-{%- endfor -%}
-{%- assign activity_max = activity_max | times: 1.0 -%}
-<div class="post-activity" role="group" aria-label="Daily post activity for the 365 days ending on the last site build ({{ activity_end_date }})" markdown="0">
-  <div class="post-activity-grid">
-    <span class="post-activity-weekday" style="grid-row: 3">Mon</span>
-    <span class="post-activity-weekday" style="grid-row: 5">Wed</span>
-    <span class="post-activity-weekday" style="grid-row: 7">Fri</span>
-    {%- for offset in (0..364) -%}
-      {%- assign seconds = offset | times: 86400 -%}
-      {%- assign timestamp = activity_start | plus: seconds -%}
-      {%- assign day = timestamp | date: '%Y-%m-%d' -%}
-      {%- assign day_of_month = timestamp | date: '%d' -%}
-      {%- assign position = offset | plus: activity_weekday -%}
-      {%- assign column = position | divided_by: 7 | plus: 2 -%}
-      {%- assign row = position | modulo: 7 | plus: 2 -%}
-      {%- assign day_posts = activity_days | where: 'name', day | first -%}
-      {%- assign count = day_posts.items | size -%}
-      {%- assign intensity = count | divided_by: activity_max -%}
-      {%- if day_of_month == '01' -%}
-        <span class="post-activity-month" style="grid-column: {{ column }}; grid-row: 1" aria-hidden="true">{{ timestamp | date: '%b' }}</span>
-      {%- endif -%}
-      <span class="post-activity-day{% if column > 34 %} post-activity-day-end{% endif %}" style="grid-column: {{ column }}; grid-row: {{ row }}; --activity-intensity: {{ intensity }}" data-date="{{ day }}" data-count="{{ count }}" aria-label="{% if count == 0 %}No posts{% elsif count == 1 %}1 post{% else %}{{ count }} posts{% endif %} on {{ timestamp | date: '%B %-d, %Y' }}"></span>
-    {%- endfor -%}
+<div id="post-activity" hidden markdown="0">
+  <p>Post activity over the last 365 days:</p>
+  <div class="post-activity" role="group" aria-label="Daily post activity over the last 365 days">
+    <div class="post-activity-grid"></div>
   </div>
 </div>
+<script id="post-activity-dates" type="application/json">[{% for post in site.posts %}{{ post.date | date: '%Y-%m-%d' | jsonify }}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
+<script src="{{ '/assets/js/post-activity.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>

@@ -19,8 +19,6 @@ overlord Bulovan
 {% for count in (1..site.posts.size) reversed %}{% for category in site.categories %}{% if category[1].size == count %}  - [{{ category[0] }}](/categories/{{ category[0] }}/): {{ category[1].size }}
 {% endif %}{% endfor %}{% endfor %}
 
-Post activity for the 365 days ending on the last site build (`{{ site.time | date: '%Y-%m-%d' }}`):
-
 {% include post-activity.html %}
 
 <h1>about me</h1>
