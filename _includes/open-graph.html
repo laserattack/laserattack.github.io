@@ -1,0 +1,10 @@
+{%- assign paragraphs = content | split: '<p>' -%}
+{%- assign summary = paragraphs[1] | split: '</p>' | first | strip_html | normalize_whitespace | truncatewords: 28, '…' -%}
+{%- assign summary = summary | default: site.description | escape_once -%}
+<meta name="description" content="{{ summary }}">
+    <meta property="og:site_name" content="{{ site.title | escape }}">
+    <meta property="og:title" content="{{ page.title | escape }}">
+    <meta property="og:description" content="{{ summary }}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{ page.url | replace: '/index.html', '/' | absolute_url | escape }}">
+    <meta property="og:image" content="{{ '/assets/logo.jpg' | absolute_url | escape }}">
