@@ -6,6 +6,8 @@ categories: [it]
 
 списочек
 
+- `browser.fullscreen.exit_on_escape` в значение `false` - чтобы не
+  выходило из полноэкранного режима по нажатии Esc
 - `browser.tabs.loadBookmarksInTabs` в значение `true` - закладки
   всегда будут открываться в новой вкладке
 - `browser.tabs.closeWindowWithLastTab` в значение `false` - браузер
