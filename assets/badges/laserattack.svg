@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" role="img" aria-labelledby="title">
+<title id="title">laserattack</title>
+<defs><linearGradient id="bg" x2="0" y2="1"><stop stop-color="#81255e"/><stop offset="1" stop-color="#101018"/></linearGradient></defs>
+<path fill="url(#bg)" d="M0 0h88v31H0z"/>
+<g shape-rendering="crispEdges"><path fill="#ac8cce" d="M4 13h16v7H4zM8 20h6v7H8z"/><path fill="#e3d4ff" d="M5 14h13v2H5zM9 10h8v3H9z"/><path fill="#ff96d4" d="M20 14h5v5h-5zM27 15h58v3H27z"/><path fill="#fff" d="M27 16h58v1H27z"/></g><g fill="#fff" font-family="Arial, sans-serif" font-size="12" font-weight="900"><text x="29" y="12" textLength="53" lengthAdjust="spacingAndGlyphs">LASER</text><text x="29" y="28" textLength="53" lengthAdjust="spacingAndGlyphs">ATTACK</text></g>
+</svg>

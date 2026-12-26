@@ -25,7 +25,7 @@
   --font-code: Consolas, "Liberation Mono", monospace;
   --font-size-small: 0.85rem;
   --code-size: 0.95rem;
-  --sidebar-width: 11rem;
+  --sidebar-width: calc(2 * 90px + var(--space-small));
   --content-gap: var(--space-section);
   --space-small: 8px;
   --space-medium: 16px;
@@ -126,6 +126,27 @@ nav a, nav a:visited {
   margin: 2px 0;
   font-size: 1.1rem;
   line-height: 1.2;
+}
+
+.web-badges {
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  gap: var(--space-small);
+}
+.web-badges > a {
+  display: block;
+  width: max-content;
+  line-height: 0;
+}
+.web-badges img {
+  display: block;
+  box-sizing: content-box;
+  width: 88px;
+  height: 31px;
+  max-width: none;
+  margin: 0;
+  border: 1px solid var(--color-border);
+  image-rendering: pixelated;
 }
 
 header {
@@ -465,6 +486,11 @@ th { background: var(--color-inline-code-background); }
     display: block;
   }
   .page-jump { display: none; }
+  .web-badges {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: var(--space-medium);
+  }
   .site-symbol { height: 2.2em; }
   body { margin: var(--space-medium); }
   nav {
