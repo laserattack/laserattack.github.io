@@ -55,14 +55,22 @@ h1, h2, h3, h4 {
   margin: 1em 0 0.65em;
 }
 
-/* Seasonal decoration is inserted by JavaScript only during the holidays. */
-.has-holiday-garland { padding-top: 20px; }
-.has-holiday-garland .site-sidebar {
+/* JavaScript selects the seasonal or everyday decoration. */
+.everyday-starfield {
+  height: 34px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 10;
+}
+.everyday-starfield canvas { display: block; }
+.has-holiday-garland, .has-everyday-starfield { padding-top: 20px; }
+.has-holiday-garland .site-sidebar,
+.has-everyday-starfield .site-sidebar {
   top: calc(var(--space-medium) + 20px);
   max-height: calc(100vh - 2 * var(--space-medium) - 20px);
 }
 /* Layout overrides for the vendored lightrope.js 1.0.2 stylesheet. */
-.holiday-garland.lightrope {
+.holiday-garland.lightrope, .everyday-starfield {
   position: fixed;
   inset: -2px 0 auto;
   z-index: 10;
@@ -476,8 +484,9 @@ th { background: var(--color-inline-code-background); }
 }
 
 @media (max-width: 768px) {
-  .holiday-garland.lightrope { position: absolute; }
-  .has-holiday-garland .site-sidebar { max-height: none; }
+  .holiday-garland.lightrope, .everyday-starfield { position: absolute; }
+  .has-holiday-garland .site-sidebar,
+  .has-everyday-starfield .site-sidebar { max-height: none; }
   .site-sidebar {
     position: static;
     width: auto;
