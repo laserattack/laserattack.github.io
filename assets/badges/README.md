@@ -2,8 +2,8 @@
 
 Classic 88×31 buttons, displayed at their natural size.
 
-- `linux.gif`: ready-made Linux button from
-  https://cyber.dabamos.de/88x31/linux.gif
+- `linux-powered.gif`: ready-made, version-independent Linux button from
+  https://cyber.dabamos.de/88x31/linux-p.gif
   The collection invites copying buttons and asks to avoid hot-linking.
 - `terminal.png`: ready-made Bash button by Random Bits from
   https://randombits.neocities.org/assets/buttons/bash.png
