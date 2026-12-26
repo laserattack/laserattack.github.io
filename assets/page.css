@@ -56,27 +56,27 @@ h1, h2, h3, h4 {
 }
 
 /* JavaScript selects the seasonal or everyday decoration. */
-.everyday-starfield {
+.page-top-decoration-starfield {
   height: 34px;
   overflow: hidden;
   pointer-events: none;
   z-index: 10;
 }
-.everyday-starfield canvas { display: block; }
-.has-holiday-garland, .has-everyday-starfield { padding-top: 20px; }
-.has-holiday-garland .site-sidebar,
-.has-everyday-starfield .site-sidebar {
+.page-top-decoration-starfield canvas { display: block; }
+.has-page-top-decoration-garland, .has-page-top-decoration-starfield { padding-top: 20px; }
+.has-page-top-decoration-garland .site-sidebar,
+.has-page-top-decoration-starfield .site-sidebar {
   top: calc(var(--space-medium) + 20px);
   max-height: calc(100vh - 2 * var(--space-medium) - 20px);
 }
 /* Layout overrides for the vendored lightrope.js 1.0.2 stylesheet. */
-.holiday-garland.lightrope, .everyday-starfield {
+.page-top-decoration-garland.lightrope, .page-top-decoration-starfield {
   position: fixed;
   inset: -2px 0 auto;
   z-index: 10;
 }
 @media (prefers-reduced-motion: reduce) {
-  .holiday-garland.lightrope li { animation: none; }
+  .page-top-decoration-garland.lightrope li { animation: none; }
 }
 
 h1 { font-size: 2rem; }
@@ -484,9 +484,9 @@ th { background: var(--color-inline-code-background); }
 }
 
 @media (max-width: 768px) {
-  .holiday-garland.lightrope, .everyday-starfield { position: absolute; }
-  .has-holiday-garland .site-sidebar,
-  .has-everyday-starfield .site-sidebar { max-height: none; }
+  .page-top-decoration-garland.lightrope, .page-top-decoration-starfield { position: absolute; }
+  .has-page-top-decoration-garland .site-sidebar,
+  .has-page-top-decoration-starfield .site-sidebar { max-height: none; }
   .site-sidebar {
     position: static;
     width: auto;
