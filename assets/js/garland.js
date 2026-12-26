@@ -10,7 +10,6 @@
   const stylesheet = document.createElement('link');
   stylesheet.rel = 'stylesheet';
   stylesheet.href = '/assets/lightrope/lightrope.css';
-  document.head.appendChild(stylesheet);
 
   const garland = document.createElement('ul');
   garland.className = 'holiday-garland lightrope';
@@ -28,8 +27,11 @@
     garland.replaceChildren(bulbs);
   };
 
-  fillGarland();
-  document.body.prepend(garland);
-  document.body.classList.add('has-holiday-garland');
-  window.addEventListener('resize', fillGarland);
+  stylesheet.addEventListener('load', () => {
+    fillGarland();
+    document.body.prepend(garland);
+    document.body.classList.add('has-holiday-garland');
+    window.addEventListener('resize', fillGarland);
+  }, { once: true });
+  document.head.appendChild(stylesheet);
 })();
