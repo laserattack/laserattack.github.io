@@ -12,12 +12,13 @@
     <script src="/assets/js/count.js" async
             data-goatcounter="https://laserattack.goatcounter.com/count"></script>
     <script src="/assets/js/code.js?v={{ site.time | date: '%s' }}" defer></script>
+    <script src="/assets/js/search-shortcut.js?v={{ site.time | date: '%s' }}" defer></script>
     <script src="/assets/js/page-top-decoration.js?v={{ site.time | date: '%s' }}" defer></script>
   </head>
   <body id="top">
     <div class="site-sidebar">
     <nav>
-      <a href="/search/">Search posts</a>
+      <a href="/search/" aria-keyshortcuts="/" title="Press / to search">Search posts</a>
       <a href="/">About</a>
       <a href="/categories/">Categories</a>
       <a href="/feed.xml">RSS</a>
