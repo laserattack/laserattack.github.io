@@ -32,9 +32,9 @@
     <path d="M157 12q-6 4-6 10" stroke-width="1.5" stroke="#7f425e"/>
     <path d="m156 58 5 6 5-7" fill="#b45e78"/>
     <!-- The arm emerges from the middle of the sleeve and meets the lowered hand. -->
-    <path d="M157.05 62.2Q150.2 67.7 140.6 64.9" stroke="#ded8eb" stroke-linecap="butt"/>
-    <!-- Bring the lowered gun and gripping hand closer to the body. -->
-    <g transform="translate(2 0) rotate(-35 137 66)">
+    <path d="M157.05 62.2Q150.2 71.7 140.6 68.9" stroke="#ded8eb" stroke-linecap="butt"/>
+    <!-- Lower the gun and gripping hand to leave more space below the beak. -->
+    <g transform="translate(2 4) rotate(-35 137 66)">
     <path d="M123 51h15q5 0 5 5v3h-8l3 8h-6l-5-8h-4q-4 0-4-4t4-4Z" fill="#717b9a"/>
     <path d="M119 52h-6v6h6" fill="#a0a6bf"/>
     <!-- The wing ends in a hand clasping the angled grip. -->
