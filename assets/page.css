@@ -54,6 +54,23 @@ h1, h2, h3, h4 {
   line-height: 1.2;
   margin: 1em 0 0.65em;
 }
+
+/* Seasonal decoration is inserted by JavaScript only during the holidays. */
+.has-holiday-garland { padding-top: 20px; }
+.has-holiday-garland .site-sidebar {
+  top: calc(var(--space-medium) + 20px);
+  max-height: calc(100vh - 2 * var(--space-medium) - 20px);
+}
+/* Layout overrides for the vendored lightrope.js 1.0.2 stylesheet. */
+.holiday-garland.lightrope {
+  position: fixed;
+  inset: -2px 0 auto;
+  z-index: 10;
+}
+@media (prefers-reduced-motion: reduce) {
+  .holiday-garland.lightrope li { animation: none; }
+}
+
 h1 { font-size: 2rem; }
 h2 { font-size: 1.5rem; }
 h3 { font-size: 1.17rem; }
@@ -427,6 +444,8 @@ th { background: var(--color-inline-code-background); }
 }
 
 @media (max-width: 768px) {
+  .holiday-garland.lightrope { position: absolute; }
+  .has-holiday-garland .site-sidebar { max-height: none; }
   .site-sidebar {
     position: static;
     width: auto;
