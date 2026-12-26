@@ -21,6 +21,7 @@ overlord Bulovan
 <h1>about me</h1>
 
 - **Nicknames**: `serr`, `laserattack`
+- **Geek Code**: `GCS d- C++$ UL++++ E++ W++ N? w M+ Y+ PGP+ t? 5? X? R? !tv b+ DI? D? G`
 - **GitHub**: [github.com/laserattack](https://github.com/laserattack)
 - **Mastodon**: [mastodon.ml/@serr](https://mastodon.ml/@serr)
 - **XMPP**: [laserattack@0nl1ne.at](xmpp:laserattack@0nl1ne.at)
