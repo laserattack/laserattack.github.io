@@ -57,15 +57,7 @@ h1, h2, h3, h4 {
   margin: 1em 0 0.65em;
 }
 
-/* JavaScript selects the seasonal or everyday decoration. */
-.page-top-decoration-starfield {
-  height: 34px;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 10;
-}
-.page-top-decoration-starfield canvas { display: block; }
-/* Layout overrides for the vendored lightrope.js 1.0.2 stylesheet. */
+/* Shared layout for both decorations; overrides the vendored lightrope CSS. */
 .page-top-decoration-garland.lightrope, .page-top-decoration-starfield {
   position: fixed;
   inset: -2px 0 auto;

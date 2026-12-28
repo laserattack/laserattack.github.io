@@ -1,0 +1,7 @@
+.page-top-decoration-starfield {
+  height: 34px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.page-top-decoration-starfield canvas { display: block; }

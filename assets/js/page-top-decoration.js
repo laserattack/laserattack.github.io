@@ -31,8 +31,30 @@
     document.body.prepend(garland);
     window.addEventListener('resize', fillGarland);
   } else {
-    const script = document.createElement('script');
-    script.src = `/assets/js/starfield.js${new URL(document.currentScript.src).search}`;
-    document.head.appendChild(script);
+    const strip = document.createElement('div');
+    strip.className = 'page-top-decoration-starfield';
+    strip.setAttribute('aria-hidden', 'true');
+    document.body.prepend(strip);
+
+    const field = new Starfield();
+    field.stars = Math.max(20, Math.ceil(window.innerWidth / 18));
+    field.minVelocity = 3;
+    field.maxVelocity = 9;
+    field.initialise(strip);
+    if (!field.canvas.getContext('2d')) {
+      strip.remove();
+      return;
+    }
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    field.start();
+    const syncAnimation = () => {
+      if (document.hidden || motion.matches) field.stop();
+      else field.start();
+    };
+    syncAnimation();
+    motion.addEventListener('change', syncAnimation);
+    document.addEventListener('visibilitychange', syncAnimation);
+    window.addEventListener('pagehide', () => field.stop());
+    window.addEventListener('pageshow', syncAnimation);
   }
 })();
