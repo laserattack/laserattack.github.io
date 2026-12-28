@@ -10,7 +10,29 @@
     ? preview
     : isHoliday ? 'garland' : 'starfield';
 
-  const script = document.createElement('script');
-  script.src = `/assets/js/${pageTopDecoration}.js${new URL(document.currentScript.src).search}`;
-  document.head.appendChild(script);
+  if (pageTopDecoration === 'garland') {
+    // Ready-made lights: https://github.com/ToX82/lightrope.js (v1.0.2).
+    const garland = document.createElement('ul');
+    garland.className = 'page-top-decoration-garland lightrope';
+    garland.setAttribute('aria-hidden', 'true');
+
+    const fillGarland = () => {
+      const bulbs = document.createDocumentFragment();
+      const count = Math.ceil(window.innerWidth / 28) + 1;
+
+      for (let i = 0; i < count; i += 1) {
+        bulbs.appendChild(document.createElement('li'));
+      }
+
+      garland.replaceChildren(bulbs);
+    };
+
+    fillGarland();
+    document.body.prepend(garland);
+    window.addEventListener('resize', fillGarland);
+  } else {
+    const script = document.createElement('script');
+    script.src = `/assets/js/starfield.js${new URL(document.currentScript.src).search}`;
+    document.head.appendChild(script);
+  }
 })();

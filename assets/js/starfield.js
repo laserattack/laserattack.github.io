@@ -16,7 +16,6 @@
       strip.remove();
       return;
     }
-    document.body.classList.add('has-page-top-decoration-starfield');
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     field.start();
     const syncAnimation = () => {
